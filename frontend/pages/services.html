@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Services | BharatVoice AI</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="../index.html">BharatVoice <span>AI</span></a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="complaints.html">Complaints</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">CITIZEN SERVICE DIRECTORY</span>
+  <h1>Explore Public Services</h1>
+  <p>Find information about government and civic services in one place.</p>
+</section>
+
+<main class="page-content">
+  <div id="servicesList" class="service-grid">
+    Loading services...
+  </div>
+  <div id="pageMessage" class="result" hidden></div>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="../index.html"> BharatVoice <span>AI</span></a>
+  <p>Educational prototype · Not an official government website</p>
+</footer>
+
+<script>
+async function loadServices() {
+  const container = document.getElementById("servicesList");
+  const message = document.getElementById("pageMessage");
+
+  try {
+    const response = await fetch("/api/services");
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Unable to load services.");
+    }
+
+    container.innerHTML = "";
+
+    data.services.forEach(service => {
+      const card = document.createElement("article");
+      card.className = "service-card";
+
+      const icon = document.createElement("div");
+      icon.className = "service-icon";
+      icon.textContent = service.icon;
+
+      const title = document.createElement("h3");
+      title.textContent = service.name;
+
+      const description = document.createElement("p");
+      description.textContent = service.description;
+
+      const topics = document.createElement("p");
+      topics.textContent = "Topics: " + service.topics.join(", ");
+
+      const link = document.createElement("a");
+      link.href = service.website;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Official website ↗";
+
+      card.append(icon, title, description, topics, link);
+      container.appendChild(card);
+    });
+  } catch (error) {
+    message.hidden = false;
+    message.textContent = error.message;
+  }
+}
+
+loadServices();
+</script>
+
+</body>
+</html>

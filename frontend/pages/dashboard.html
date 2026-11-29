@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | BharatVoice AI</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="../index.html"> BharatVoice <span>AI</span></a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="complaints.html">Complaints</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">PROJECT ADMINISTRATION</span>
+  <h1>Admin Dashboard</h1>
+  <p>View and manage demo civic complaints.</p>
+</section>
+
+<main class="page-content">
+  <div class="notice">
+    Demonstration dashboard only. It has no authentication and must not be
+    exposed as a real government or production admin system.
+  </div>
+
+  <section class="data-card">
+    <h2>Complaint Statistics</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3 id="totalCount">0</h3>
+        <p>Total demo complaints</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🕒</div>
+        <h3 id="reviewCount">0</h3>
+        <p>Under review</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✅</div>
+        <h3 id="resolvedCount">0</h3>
+        <p>Resolved</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="data-card">
+    <h2>Manage Demo Complaints</h2>
+    <button class="btn primary" id="refreshBtn" type="button">Refresh Complaints</button>
+    <div id="complaintList" class="data-list" style="margin-top:20px">
+      Loading...
+    </div>
+    <div id="dashboardMessage" class="result" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="../index.html"> BharatVoice <span>AI</span></a>
+  <p>Educational prototype · Not an official government website</p>
+</footer>
+
+<script>
+const list = document.getElementById("complaintList");
+const message = document.getElementById("dashboardMessage");
+
+async function loadDashboard() {
+  list.textContent = "Loading complaints...";
+  message.hidden = true;
+
+  try {
+    const response = await fetch("/api/complaints");
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Unable to load complaints.");
+    }
+
+    const complaints = data.complaints;
+
+    document.getElementById("totalCount").textContent = complaints.length;
+    document.getElementById("reviewCount").textContent =
+      complaints.filter(item => item.status === "Under Review (Demo)").length;
+    document.getElementById("resolvedCount").textContent =
+      complaints.filter(item => item.status === "Resolved (Demo)").length;
+
+    list.innerHTML = "";
+
+    if (!complaints.length) {
+      list.textContent = "No demo complaints have been created yet.";
+      return;
+    }
+
+    complaints.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "data-item";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.category + " — " + item.id;
+
+      const district = document.createElement("p");
+      district.textContent = "District: " + item.district;
+
+      const details = document.createElement("p");
+      details.textContent = item.details;
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = item.status;
+
+      const select = document.createElement("select");
+      select.innerHTML = `
+        <option value="Received (Demo)">Received (Demo)</option>
+        <option value="Under Review (Demo)">Under Review (Demo)</option>
+        <option value="Resolved (Demo)">Resolved (Demo)</option>
+      `;
+      select.value = item.status;
+
+      const updateButton = document.createElement("button");
+      updateButton.className = "btn primary";
+      updateButton.type = "button";
+      updateButton.textContent = "Update status";
+
+      updateButton.addEventListener("click", async () => {
+        try {
+          const updateResponse = await fetch(
+            "/api/complaints/" + encodeURIComponent(item.id),
+            {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: select.value })
+            }
+          );
+
+          const updateData = await updateResponse.json();
+
+          if (!updateResponse.ok || !updateData.success) {
+            throw new Error(updateData.error || "Update failed.");
+          }
+
+          loadDashboard();
+        } catch (error) {
+          message.hidden = false;
+          message.className = "result error";
+          message.textContent = error.message;
+        }
+      });
+
+      card.append(heading, district, details, status, select, updateButton);
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.textContent = "Could not load complaints.";
+    message.hidden = false;
+    message.className = "result error";
+    message.textContent = error.message;
+  }
+}
+
+document.getElementById("refreshBtn").addEventListener("click", loadDashboard);
+
+loadDashboard();
+</script>
+
+</body>
+</html>

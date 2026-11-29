@@ -1,8 +1,8 @@
 
 {
   "name": "bharatvoice-ai",
-  "version": "2.0.0",
-  "description": "Multilingual Public Infrastructure and Civic Services Assistant",
+  "version": "1.0.0",
+  "description": "Multilingual public infrastructure and civic services assistant",
   "type": "module",
   "main": "backend/server.js",
   "scripts": {

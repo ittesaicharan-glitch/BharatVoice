@@ -2,552 +2,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#101e36">
-
-    <meta name="description"
-          content="BharatVoice AI - Voice-first multilingual civic service assistance for India">
-
-    <title>BharatVoice AI | Voice for Every Citizen</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BharatVoice AI civic services assistant">
+  <title>BharatVoice AI | Civic Services</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- NAVIGATION -->
-
 <header class="navbar">
-
-    <a href="#" class="logo">
-
-        <div class="logo-icon">भा</div>
-
-        <div class="logo-text">
-            <h2>BharatVoice <span>AI</span></h2>
-            <small>VOICE FOR EVERY CITIZEN</small>
-        </div>
-
-    </a>
-
-    <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#assistant">Voice Assistant</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-    </nav>
-
-    <a href="#assistant" class="nav-button">
-        Start Speaking <span>→</span>
-    </a>
-
+  <a class="brand" href="/"> BharatVoice <span>AI</span></a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="pages/services.html">Services</a>
+    <a href="pages/complaints.html">Complaints</a>
+    <a href="pages/dashboard.html">Dashboard</a>
+  </nav>
 </header>
 
-
-<!-- HERO SECTION -->
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <div class="hero-label">
-            <span class="india-dot"></span>
-            BUILT FOR BHARAT
-        </div>
-
-        <h1>
-            Your voice.<br>
-            Your language.<br>
-            <span>Your government services.</span>
-        </h1>
-
-        <p>
-            Access civic service guidance simply by speaking.
-            BharatVoice AI helps citizens understand public
-            services in their preferred language.
-        </p>
-
-        <div class="hero-actions">
-
-            <a href="#assistant" class="primary-button">
-                <span>🎙</span>
-                Talk to BharatVoice
-            </a>
-
-            <a href="#services" class="secondary-button">
-                Explore Services
-            </a>
-
-        </div>
-
-        <div class="hero-features">
-
-            <span>✓ Voice First</span>
-            <span>✓ Multilingual</span>
-            <span>✓ Citizen Friendly</span>
-
-        </div>
-
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">PUBLIC INFRASTRUCTURE & CIVIC SERVICES</span>
+    <h1>Your Voice.<br><span>Your Rights.</span><br>Your Services.</h1>
+    <p>
+      One multilingual assistant to help you understand public services
+      and civic facilities across India.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#assistant">Ask BharatVoice</a>
+      <a class="btn secondary" href="pages/services.html">Explore Services</a>
     </div>
-
-    <div class="hero-art">
-
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-
-        <div class="hero-circle">
-
-            <div class="hero-mic">🎙️</div>
-
-            <div class="sound-bars">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <p>Speak naturally</p>
-
-        </div>
-
-        <div class="floating-card card-one">
-            🌐 Multiple Languages
-        </div>
-
-        <div class="floating-card card-two">
-            🇮🇳 Made for India
-        </div>
-
+    <div class="hero-tags">
+      <span>English</span><span>తెలుగు</span><span>हिंदी</span>
     </div>
-
+  </div>
+  <div class="hero-art">
+    <div class="art-circle">🎙️</div>
+    <div class="art-card">🏛️<br><strong>Citizen Services</strong></div>
+    <div class="art-card second">🎙️<br><strong>Voice Assistant</strong></div>
+  </div>
 </section>
 
-
-<!-- STATISTICS -->
-
-<section class="stats">
-
-    <div class="stat-item">
-        <h2>01</h2>
-        <p>Core Civic Feature</p>
-    </div>
-
-    <div class="stat-item">
-        <h2>03</h2>
-        <p>Initial Languages</p>
-    </div>
-
-    <div class="stat-item">
-        <h2>24/7</h2>
-        <p>Prototype Access</p>
-    </div>
-
-    <div class="stat-item">
-        <h2>100%</h2>
-        <p>Voice-First Design</p>
-    </div>
-
+<section class="section" id="services">
+  <div class="section-heading">
+    <span class="eyebrow">ONE PLATFORM</span>
+    <h2>Explore Civic Services</h2>
+    <p>Find guidance for everyday government and public infrastructure services.</p>
+  </div>
+  <div class="service-grid" id="serviceGrid">
+    <p>Loading services...</p>
+  </div>
+  <div class="center">
+    <a class="btn primary" href="pages/services.html">View All Services</a>
+  </div>
 </section>
-
-
-<!-- ASSISTANT SECTION -->
 
 <section class="assistant-section" id="assistant">
+  <div class="section-heading">
+    <span class="eyebrow">YOUR DIGITAL CIVIC GUIDE</span>
+    <h2>Ask BharatVoice AI</h2>
+    <p>Type your question or use the microphone to speak.</p>
+  </div>
 
-    <div class="section-heading">
-
-        <div class="section-label">YOUR DIGITAL CIVIC ASSISTANT</div>
-
-        <h2>How can I help you today?</h2>
-
-        <p>
-            Choose your language and speak your question.
-            You can also type if you prefer.
-        </p>
-
+  <div class="chat-card">
+    <div class="chat-top">
+      <div class="bot-avatar">भा</div>
+      <div>
+        <strong>BharatVoice Assistant</strong>
+        <small>Public services information assistant</small>
+      </div>
+      <span class="online">● Online</span>
     </div>
 
-
-    <div class="assistant-layout">
-
-        <!-- CHAT AREA -->
-
-        <div class="chat-card">
-
-            <div class="chat-topbar">
-
-                <div class="assistant-profile">
-
-                    <div class="profile-icon">भा</div>
-
-                    <div>
-                        <h3>BharatVoice AI</h3>
-                        <span>
-                            <i class="status-dot"></i>
-                            Assistant available
-                        </span>
-                    </div>
-
-                </div>
-
-                <button id="clearBtn" class="clear-button">
-                    ↻ New Chat
-                </button>
-
-            </div>
-
-
-            <!-- LANGUAGE SELECTOR -->
-
-            <div class="language-area">
-
-                <label for="languageSelect">
-                    SELECT YOUR LANGUAGE
-                </label>
-
-                <select id="languageSelect">
-
-                    <option value="en">English</option>
-
-                    <option value="te">తెలుగు (Telugu)</option>
-
-                    <option value="hi">हिन्दी (Hindi)</option>
-
-                </select>
-
-            </div>
-
-
-            <!-- MESSAGES -->
-
-            <div id="chatWindow"
-                 class="chat-window"
-                 aria-live="polite">
-
-                <div class="welcome-message">
-
-                    <div class="welcome-icon">🙏</div>
-
-                    <h3>Namaste! Welcome to BharatVoice AI</h3>
-
-                    <p>
-                        I am here to help you understand
-                        ration card services. Choose your
-                        language and start speaking.
-                    </p>
-
-                    <span class="welcome-tag">
-                        HOW MAY I HELP YOU?
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <!-- SUGGESTIONS -->
-
-            <div class="suggestion-area">
-
-                <p>QUICK QUESTIONS</p>
-
-                <div class="suggestion-list">
-
-                    <button class="suggestion"
-                            data-question="I need a new ration card">
-                        📄 New ration card
-                    </button>
-
-                    <button class="suggestion"
-                            data-question="I want to add a family member">
-                        👨‍👩‍👧 Add family member
-                    </button>
-
-                    <button class="suggestion"
-                            data-question="What documents are required?">
-                        📋 Required documents
-                    </button>
-
-                    <button class="suggestion"
-                            data-question="How can I check application status?">
-                        🔎 Application status
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- LISTENING STATUS -->
-
-            <div id="listeningStatus"
-                 class="listening-status"
-                 hidden>
-
-                <span class="listening-animation"></span>
-
-                Listening... Speak now
-
-            </div>
-
-
-            <!-- INPUT AREA -->
-
-            <div class="input-area">
-
-                <button id="micBtn"
-                        class="mic-button"
-                        title="Speak your question"
-                        aria-label="Start microphone">
-
-                    🎙
-
-                </button>
-
-                <input
-                    id="questionInput"
-                    type="text"
-                    maxlength="1000"
-                    placeholder="Ask me anything about ration cards..."
-                    autocomplete="off"
-                >
-
-                <button id="sendBtn"
-                        class="send-button"
-                        aria-label="Send message">
-
-                    ➤
-
-                </button>
-
-            </div>
-
-            <p id="errorMessage"
-               class="error-message"
-               role="status">
-            </p>
-
-            <div class="privacy-message">
-                🔒 Do not share Aadhaar numbers, OTPs or bank details.
-            </div>
-
-        </div>
-
-
-        <!-- SERVICE INFORMATION -->
-
-        <aside class="service-sidebar">
-
-            <div class="featured-service">
-
-                <div class="service-symbol">🪪</div>
-
-                <span class="service-label">
-                    FEATURED SERVICE
-                </span>
-
-                <h3>Ration Card Assistance</h3>
-
-                <p>
-                    Understand the process of applying for
-                    a ration card and accessing related services.
-                </p>
-
-                <a href="#services">
-                    Explore service →
-                </a>
-
-            </div>
-
-
-            <div class="service-list-card">
-
-                <h3>What I can help with</h3>
-
-                <div class="service-row">
-                    <div>📄</div>
-                    <span>
-                        <strong>New ration card</strong>
-                        <small>Application guidance</small>
-                    </span>
-                </div>
-
-                <div class="service-row">
-                    <div>👨‍👩‍👧</div>
-                    <span>
-                        <strong>Family member addition</strong>
-                        <small>Understand the procedure</small>
-                    </span>
-                </div>
-
-                <div class="service-row">
-                    <div>🔎</div>
-                    <span>
-                        <strong>Application status</strong>
-                        <small>Where to check your status</small>
-                    </span>
-                </div>
-
-                <div class="service-row">
-                    <div>📋</div>
-                    <span>
-                        <strong>Required documents</strong>
-                        <small>Document guidance</small>
-                    </span>
-                </div>
-
-            </div>
-
-
-            <div class="official-card">
-
-                <h3>Official resources</h3>
-
-                <p>
-                    Verify current procedures using
-                    government websites.
-                </p>
-
-                <a href="https://www.telangana.gov.in/services/meeseva-services/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Telangana MeeSeva ↗
-                </a>
-
-                <a href="https://epds.telangana.gov.in/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Telangana EPDS ↗
-                </a>
-
-            </div>
-
-        </aside>
-
+    <div class="chat-controls">
+      <label for="languageSelect">Choose language</label>
+      <select id="languageSelect">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिंदी</option>
+      </select>
+      <button id="clearBtn" class="small-btn">New Chat</button>
     </div>
 
+    <div class="chat-window" id="chatWindow" aria-live="polite">
+      <div class="welcome-message">
+        <div class="welcome-icon">🙏</div>
+        <h3>Welcome to BharatVoice AI</h3>
+        <p>Ask me about ration cards, Aadhaar, pensions, water supply, electricity and more.</p>
+        <span class="welcome-tag">HOW MAY I HELP YOU?</span>
+      </div>
+    </div>
+
+    <p id="listeningStatus" class="listening" hidden>🎙 Listening...</p>
+    <p id="errorMessage" class="error-message" role="status"></p>
+
+    <div class="suggestions">
+      <button class="suggestion" data-question="How can I apply for a new ration card?">Ration card</button>
+      <button class="suggestion" data-question="How can I update Aadhaar details?">Aadhaar</button>
+      <button class="suggestion" data-question="How do I report a water problem?">Water problem</button>
+      <button class="suggestion" data-question="How can I report road damage?">Road damage</button>
+    </div>
+
+    <div class="chat-input">
+      <button id="micBtn" class="mic-btn" title="Speak your question" aria-label="Microphone">🎙</button>
+      <input id="questionInput" type="text" maxlength="1000"
+        placeholder="Ask me anything about civic services...">
+      <button id="sendBtn" class="send-btn" aria-label="Send message">➤</button>
+    </div>
+    <p class="chat-note">Information is for guidance. Always verify current rules on official portals.</p>
+  </div>
 </section>
 
-
-<!-- SERVICES -->
-
-<section class="services-section" id="services">
-
-    <div class="section-heading">
-
-        <div class="section-label">CITIZEN SERVICES</div>
-
-        <h2>Simple access to public services</h2>
-
-        <p>
-            Start with ration card assistance.
-            More civic services can be added in future versions.
-        </p>
-
-    </div>
-
-
-    <div class="service-grid">
-
-        <div class="service-box">
-            <div class="service-box-icon">🪪</div>
-            <h3>Ration Card</h3>
-            <p>Application and family member guidance.</p>
-            <span>AVAILABLE NOW</span>
-        </div>
-
-        <div class="service-box future">
-            <div class="service-box-icon">🌾</div>
-            <h3>Farmer Services</h3>
-            <p>Information about agricultural services.</p>
-            <span>COMING SOON</span>
-        </div>
-
-        <div class="service-box future">
-            <div class="service-box-icon">🏥</div>
-            <h3>Public Healthcare</h3>
-            <p>Guidance about public healthcare schemes.</p>
-            <span>COMING SOON</span>
-        </div>
-
-        <div class="service-box future">
-            <div class="service-box-icon">📚</div>
-            <h3>Education Services</h3>
-            <p>Information about student services.</p>
-            <span>COMING SOON</span>
-        </div>
-
-    </div>
-
+<section class="complaint-banner">
+  <div>
+    <span class="eyebrow">YOUR COMMUNITY MATTERS</span>
+    <h2>See a public problem?</h2>
+    <p>Prepare a demo report for potholes, water leakage, garbage and streetlights.</p>
+  </div>
+  <a class="btn light" href="pages/complaints.html">Report a Problem →</a>
 </section>
 
-
-<!-- ABOUT -->
-
-<section class="about-section" id="about">
-
-    <div class="about-content">
-
-        <div class="section-label">OUR MISSION</div>
-
-        <h2>Technology that speaks every citizen's language.</h2>
-
-        <p>
-            BharatVoice AI is a voice-first civic services
-            prototype designed to reduce language barriers
-            and make public service information easier to access.
-        </p>
-
-    </div>
-
-    <div class="about-symbol">
-        🇮🇳
-    </div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-    <a href="#" class="logo footer-logo">
-
-        <div class="logo-icon">भा</div>
-
-        <div class="logo-text">
-            <h2>BharatVoice <span>AI</span></h2>
-            <small>VOICE FOR EVERY CITIZEN</small>
-        </div>
-
-    </a>
-
-    <p>Built for Bharat ❤️ | Public Infrastructure and Civic Services</p>
-
-    <small>
-        Independent demonstration prototype.
-        Not an official government portal.
-    </small>
-
-    <div class="footer-bottom">
-        © 2026 BharatVoice AI. All rights reserved.
-    </div>
-
+<footer>
+  <a class="brand footer-brand" href="/"> BharatVoice <span>AI</span></a>
+  <p>Technology for accessible civic information.</p>
+  <small>Educational prototype · Not an official government website</small>
 </footer>
 
-
 <script src="app.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Complaints | BharatVoice AI</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="../index.html"> BharatVoice <span>AI</span></a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="complaints.html">Complaints</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">COMMUNITY SUPPORT</span>
+  <h1>Report a Civic Problem</h1>
+  <p>Prepare a demo report about local infrastructure and public services.</p>
+</section>
+
+<main class="page-content">
+  <div class="notice">
+    Demo only: Your report is stored temporarily in this prototype.
+    It is not submitted to a government department.
+  </div>
+
+  <section class="form-card">
+    <h2>Complaint Registration</h2>
+
+    <form id="complaintForm">
+      <div class="form-group">
+        <label for="category">Problem category</label>
+        <select id="category" required>
+          <option value="">Select problem</option>
+          <option>Road damage</option>
+          <option>Garbage collection</option>
+          <option>Water leakage</option>
+          <option>Streetlight not working</option>
+          <option>Drainage problem</option>
+          <option>Electricity issue</option>
+          <option>Public transport issue</option>
+          <option>Other civic problem</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="district">District</label>
+        <input id="district" placeholder="Enter district name" required maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label for="details">Describe the problem</label>
+        <textarea id="details" placeholder="Explain the public problem..." required maxlength="1000"></textarea>
+      </div>
+
+      <button class="btn primary" type="submit">Create Demo Complaint</button>
+    </form>
+
+    <div id="complaintResult" class="result" hidden></div>
+  </section>
+
+  <section class="data-card">
+    <h2>Track a Complaint</h2>
+    <div class="form-group">
+      <label for="trackId">Complaint ID</label>
+      <input id="trackId" placeholder="Example: BV12345678">
+    </div>
+    <button class="btn primary" id="trackBtn" type="button">Track Complaint</button>
+    <div id="trackResult" class="result" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="../index.html"> BharatVoice <span>AI</span></a>
+  <p>Educational prototype · Not an official government website</p>
+</footer>
+
+<script>
+const form = document.getElementById("complaintForm");
+const result = document.getElementById("complaintResult");
+const trackResult = document.getElementById("trackResult");
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  result.hidden = false;
+  result.textContent = "Creating demo complaint...";
+
+  const payload = {
+    category: document.getElementById("category").value,
+    district: document.getElementById("district").value.trim(),
+    details: document.getElementById("details").value.trim()
+  };
+
+  try {
+    const response = await fetch("/api/complaints", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Could not create complaint.");
+    }
+
+    result.textContent =
+      "Demo complaint created. Your demo ID is: " +
+      data.complaint.id +
+      ". Status: " + data.complaint.status +
+      ". Save this ID to track it.";
+
+    form.reset();
+  } catch (error) {
+    result.className = "result error";
+    result.textContent = error.message;
+  }
+});
+
+document.getElementById("trackBtn").addEventListener("click", async () => {
+  const id = document.getElementById("trackId").value.trim();
+
+  trackResult.hidden = false;
+  trackResult.className = "result";
+
+  if (!id) {
+    trackResult.textContent = "Enter your complaint ID.";
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "/api/complaints/" + encodeURIComponent(id)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Complaint not found.");
+    }
+
+    trackResult.textContent =
+      "ID: " + data.complaint.id +
+      " | Category: " + data.complaint.category +
+      " | District: " + data.complaint.district +
+      " | Status: " + data.complaint.status;
+  } catch (error) {
+    trackResult.className = "result error";
+    trackResult.textContent = error.message;
+  }
+});
+</script>
+
+</body>
+</html>
